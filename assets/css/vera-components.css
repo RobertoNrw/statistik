@@ -1,0 +1,140 @@
+/* Components (v1) */
+
+/* Brand block */
+.vera-brand{ display:flex; align-items:center; gap: 18px; }
+.vera-logo{
+  height: 62px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform var(--vera-ease-slow);
+}
+.vera-logo:hover{ transform: translateY(-2px); }
+.vera-logo img{ height: 58px; width:auto; object-fit: contain; }
+.vera-brand-text{ display:flex; flex-direction:column; gap:4px; }
+.vera-brand-name{
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.vera-brand-name .vera-brand-accent{
+  background: var(--vera-gradient-brand);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color: transparent;
+}
+.vera-brand-tagline{
+  font-size: 0.9rem;
+  color: var(--vera-slate-500);
+  font-weight: 700;
+}
+
+/* Pills & chips */
+.vera-pill{
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: var(--vera-radius-pill);
+  background: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--vera-slate-600);
+  cursor:pointer;
+  transition: transform var(--vera-ease), box-shadow var(--vera-ease);
+  box-shadow: var(--vera-shadow-sm);
+}
+.vera-pill:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10); }
+.vera-pill--action{
+  border-color: rgba(30, 64, 175, 0.40);
+  color: var(--vera-brand-blue);
+  background: rgba(30, 64, 175, 0.06);
+}
+
+.vera-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 7px 12px;
+  border-radius: var(--vera-radius-pill);
+  font-weight: 900;
+  font-size: 0.82rem;
+  border: 1px solid rgba(148,163,184,0.25);
+  background: rgba(255,255,255,0.85);
+  color: var(--vera-slate-700);
+}
+
+/* Buttons */
+.vera-btn{
+  border:none;
+  border-radius: var(--vera-radius-pill);
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  transition: transform var(--vera-ease), box-shadow var(--vera-ease), filter var(--vera-ease);
+  font-family: var(--vera-font-sans);
+  color:#fff;
+  background: linear-gradient(135deg, var(--vera-brand-blue), var(--vera-brand-blue-2));
+  box-shadow: 0 10px 24px rgba(30, 64, 175, 0.25);
+}
+.vera-btn:hover{ transform: translateY(-2px); filter: brightness(1.03); }
+.vera-btn:active{ transform: translateY(0px); }
+.vera-btn--secondary{
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--vera-slate-800);
+  box-shadow: none;
+  border: 1px solid rgba(148,163,184,0.35);
+}
+.vera-btn--ok{ background: linear-gradient(135deg, var(--vera-brand-green), var(--vera-green)); }
+.vera-btn--warn{ background: linear-gradient(135deg, var(--vera-amber), var(--vera-red)); }
+
+/* Cards / panels */
+.vera-panel{
+  border-radius: var(--vera-radius-lg);
+  background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(248,250,252,0.92));
+  border: 1px solid rgba(148,163,184,0.30);
+  box-shadow: var(--vera-shadow-lg);
+  overflow:hidden;
+}
+.vera-panel__head{
+  padding: 18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.80);
+  background: rgba(248, 250, 252, 0.80);
+}
+.vera-panel__title{
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.vera-panel__body{ padding: 18px 20px; }
+
+/* Toast (simple) */
+.vera-toast{
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%) translateY(12px);
+  opacity: 0;
+  pointer-events:none;
+  transition: opacity var(--vera-ease), transform var(--vera-ease);
+  padding: 12px 16px;
+  border-radius: var(--vera-radius-pill);
+  background: rgba(15, 23, 42, 0.92);
+  color: #E5E7EB;
+  font-weight: 800;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+}
+.vera-toast.vera-toast--show{
+  opacity:1;
+  transform: translateX(-50%) translateY(0px);
+}

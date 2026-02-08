@@ -1,0 +1,80 @@
+/* Layout primitives (v1) */
+.vera-color-bar{
+  position:fixed;
+  left:0; right:0;
+  height:5px;
+  background: linear-gradient(90deg, #4285F4, #DB4437, #F4B400, #0F9D58, #4285F4);
+  background-size:200% 100%;
+  animation: veraBarShift var(--vera-bar-animation);
+  z-index: 1000;
+}
+.vera-color-bar.top{ top:0; }
+.vera-color-bar.bottom{ bottom:0; }
+@keyframes veraBarShift{ 0%{ background-position:0% 50%; } 100%{ background-position:200% 50%; } }
+
+.vera-header{
+  position: fixed;
+  top: 5px; left: 0; right: 0;
+  height: var(--vera-header-height);
+  padding: 0 var(--vera-space-10);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background: var(--vera-surface-2);
+  border-bottom: 1px solid var(--vera-border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(var(--vera-blur-lg));
+  z-index: 100;
+}
+
+.vera-footer{
+  position: fixed;
+  left:0; right:0;
+  bottom: 5px;
+  padding: 16px 24px;
+  background: var(--vera-surface-2);
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(var(--vera-blur-md));
+  z-index: 100;
+}
+
+.vera-shell{
+  display:grid;
+  grid-template-columns: 35% 65%;
+  min-height: 100vh;
+  padding-top: calc(var(--vera-header-height) + 5px);
+  padding-bottom: calc(var(--vera-footer-height) + 5px);
+}
+
+.vera-sidebar{
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(248,250,252,0.94));
+  backdrop-filter: blur(var(--vera-blur-sm));
+  padding: 28px 26px;
+  overflow:auto;
+}
+
+.vera-main{
+  padding: 28px 36px 40px;
+  overflow:auto;
+}
+
+/* Responsive */
+@media (max-width: 1400px){
+  .vera-shell{ grid-template-columns: 38% 62%; }
+}
+@media (max-width: 1200px){
+  .vera-shell{ grid-template-columns: 42% 58%; }
+}
+@media (max-width: 900px){
+  .vera-shell{ grid-template-columns: 1fr; }
+  .vera-sidebar{
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .vera-header .vera-header-right{ display:none; }
+}
+@media (max-width: 600px){
+  .vera-header{ padding:0 18px; }
+}

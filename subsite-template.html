@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeRA-BI · Subsite Template</title>
+
+  <!-- Fonts / icons (keep consistent with main page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- VeRA design kit -->
+  <link rel="stylesheet" href="./assets/css/vera-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/vera-base.css" />
+  <link rel="stylesheet" href="./assets/css/vera-layout.css" />
+  <link rel="stylesheet" href="./assets/css/vera-components.css" />
+
+  <!-- Optional: page-specific CSS -->
+  <style>
+    /* Example: content grid */
+    .content-grid{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    @media (max-width: 1200px){
+      .content-grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Brand color bars -->
+  <div class="vera-color-bar top"></div>
+  <div class="vera-color-bar bottom"></div>
+
+  <!-- Header -->
+  <header class="vera-header">
+    <div class="vera-brand">
+      <div class="vera-logo" aria-label="VeRA-BI">
+        <!-- Replace with a real SVG/PNG logo file if available -->
+        <img src="./assets/img/logo-placeholder.svg" alt="VeRA-BI Logo">
+      </div>
+      <div class="vera-brand-text">
+        <div class="vera-brand-name">Ve<span class="vera-brand-accent">RA</span>-BI</div>
+        <div class="vera-brand-tagline">Visual Evidence for Ressource Allocation</div>
+      </div>
+    </div>
+
+    <div class="vera-header-right" style="display:flex;align-items:center;gap:14px;">
+      <button class="vera-pill vera-pill--action" id="btnBack" type="button">
+        <i class="fa-solid fa-arrow-left"></i><span>Zur Übersicht</span>
+      </button>
+      <button class="vera-pill" id="btnHelp" type="button" aria-label="Hilfe">
+        <i class="fa-solid fa-circle-question"></i><span>Hilfe</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div class="vera-shell">
+    <aside class="vera-sidebar">
+      <div class="vera-panel">
+        <div class="vera-panel__head">
+          <div class="vera-panel__title"><i class="fa-solid fa-sitemap"></i> Navigation</div>
+          <span class="vera-chip">Subsite</span>
+        </div>
+        <div class="vera-panel__body">
+          <p style="margin:0;color:var(--vera-text-muted);line-height:1.6">
+            Das ist ein neutrales Template, das den VeRA-Look & Feel übernimmt.
+            Du kannst hier eine Modul-Navigation oder Kontextfilter platzieren.
+          </p>
+
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="vera-pill" type="button"><i class="fa-solid fa-filter"></i> Filter</button>
+            <button class="vera-pill" type="button"><i class="fa-solid fa-location-dot"></i> Region</button>
+            <button class="vera-pill" type="button"><i class="fa-solid fa-calendar"></i> Zeitraum</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="vera-main">
+      <div class="content-grid">
+        <section class="vera-panel">
+          <div class="vera-panel__head">
+            <div class="vera-panel__title">Seiteninhalt</div>
+            <span class="vera-chip"><i class="fa-solid fa-wand-magic-sparkles"></i>&nbsp;Demo</span>
+          </div>
+          <div class="vera-panel__body">
+            <h2 style="margin:0 0 10px 0;font-weight:900;letter-spacing:-0.02em">Headline im VeRA-Stil</h2>
+            <p style="margin:0;color:var(--vera-text-muted);line-height:1.7">
+              Nutze klare Panels, runde Ecken, weiche Schatten, Inter, und eine ruhige Slate-Palette.
+              Akzentfarben sparsam als „Highlights“ einsetzen.
+            </p>
+
+            <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+              <button class="vera-btn" type="button"><i class="fa-solid fa-chart-line"></i> Aktion</button>
+              <button class="vera-btn vera-btn--secondary" type="button"><i class="fa-solid fa-download"></i> Export</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="vera-panel">
+          <div class="vera-panel__head">
+            <div class="vera-panel__title">KPIs</div>
+            <span class="vera-chip">rechts</span>
+          </div>
+          <div class="vera-panel__body">
+            <div style="display:grid;gap:12px">
+              <div style="padding:14px 16px;border-radius:18px;background:#fff;border:1px solid rgba(226,232,240,0.9)">
+                <div style="font-size:0.85rem;font-weight:900;color:var(--vera-slate-600);text-transform:uppercase;letter-spacing:0.12em">Index</div>
+                <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em">72</div>
+                <div style="color:var(--vera-text-muted)">Demo-Wert</div>
+              </div>
+
+              <div style="padding:14px 16px;border-radius:18px;background:#fff;border:1px solid rgba(226,232,240,0.9)">
+                <div style="font-size:0.85rem;font-weight:900;color:var(--vera-slate-600);text-transform:uppercase;letter-spacing:0.12em">Trend</div>
+                <div style="font-size:1.4rem;font-weight:900;color:var(--vera-brand-blue)"><i class="fa-solid fa-arrow-trend-up"></i> +4.2%</div>
+                <div style="color:var(--vera-text-muted)">gegen Vorperiode</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="vera-footer">
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;color:var(--vera-slate-500);font-weight:700;flex-wrap:wrap;">
+      <span>🍝</span>
+      <code style="background:rgba(15,23,42,0.06);padding:6px 14px;border-radius:10px;font-family:var(--vera-font-mono);font-size:0.92rem;color:var(--vera-brand-blue);border:1px solid rgba(148,163,184,0.3);">spaghetti.code()</code>
+      <span>·</span>
+      <span>VeRA-BI Subsite</span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="vera-toast" id="veraToast" role="status" aria-live="polite">
+    <span id="veraToastText">OK</span>
+  </div>
+
+  <script type="module">
+    import { toast, $ } from "./assets/js/vera.js";
+
+    $("btnBack")?.addEventListener("click", () => {
+      // Adapt to your routing / file structure
+      window.location.href = "./index.htm";
+    });
+
+    $("btnHelp")?.addEventListener("click", () => {
+      toast("Hier könntest du eine Hilfe / Tour öffnen.");
+    });
+  </script>
+</body>
+</html>

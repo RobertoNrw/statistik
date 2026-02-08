@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeRA-BI · DemografieCheck · Dortmund</title>
+
+  <!-- Fonts / icons (keep consistent with main page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- VeRA design kit -->
+  <link rel="stylesheet" href="./assets/css/vera-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/vera-base.css" />
+  <link rel="stylesheet" href="./assets/css/vera-layout.css" />
+  <link rel="stylesheet" href="./assets/css/vera-components.css" />
+
+  <style>
+    :root {
+      --page-accent: #1E40AF;
+      --page-accent-soft: rgba(15, 23, 42, 0.06);
+    }
+
+    .content-grid {
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+    @media (max-width: 1200px){ .content-grid{ grid-template-columns: 1fr; } }
+
+    .vera-kpi {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background:#fff;
+      border:1px solid rgba(226,232,240,0.9);
+    }
+    .vera-kpi__label {
+      font-size:0.85rem;
+      font-weight:900;
+      color:var(--vera-slate-600);
+      text-transform:uppercase;
+      letter-spacing:0.12em;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .vera-dot {
+      width:12px;height:12px;border-radius:999px;background:var(--page-accent);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+    .vera-kpi__value {
+      font-size:2rem;
+      font-weight:900;
+      letter-spacing:-0.04em;
+    }
+    .vera-kpi__sub {
+      color:var(--vera-text-muted);
+      line-height:1.55;
+    }
+    .vera-mini-note {
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px dashed rgba(148,163,184,0.45);
+      background: rgba(255,255,255,0.65);
+      color: var(--vera-slate-600);
+      line-height:1.65;
+    }
+    .vera-placeholder {
+      height: 260px;
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,0.30);
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.9) 55%, rgba(226,232,240,0.86) 100%);
+      position: relative;
+      overflow:hidden;
+    }
+    .vera-placeholder::after {
+      content:"";
+      position:absolute; inset:-40% -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+      transform: rotate(10deg);
+      animation: shimmer 3.2s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-35%) rotate(10deg); opacity:0.35; }
+      50% { opacity:0.75; }
+      100% { transform: translateX(35%) rotate(10deg); opacity:0.35; }
+    }
+    .vera-placeholder__label {
+      position:absolute; left:18px; top:18px;
+      display:inline-flex; align-items:center; gap:10px;
+      font-weight:900;
+      color: rgba(15,23,42,0.78);
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(148,163,184,0.30);
+      border-radius: 999px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="vera-color-bar top"></div>
+  <div class="vera-color-bar bottom"></div>
+
+  <header class="vera-header">
+    <div class="vera-brand">
+      <div class="vera-logo" aria-label="VeRA-BI">
+        <img src="./assets/img/logo-placeholder.svg" alt="VeRA-BI Logo">
+      </div>
+      <div class="vera-brand-text">
+        <div class="vera-brand-name">Ve<span class="vera-brand-accent">RA</span>-BI</div>
+        <div class="vera-brand-tagline">Datengestützte Entscheidungen für bessere Pflege</div>
+      </div>
+    </div>
+
+    <div class="vera-header-right" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;">
+      <span class="vera-chip" title="Region"><i class="fa-solid fa-location-dot"></i>&nbsp;Dortmund</span>
+      <span class="vera-chip" title="Modul"><i class="fa-solid fa-users"></i>&nbsp;DemografieCheck</span>
+      <button class="vera-pill vera-pill--action" id="btnBack" type="button">
+        <i class="fa-solid fa-arrow-left"></i><span>Zur Übersicht</span>
+      </button>
+      <button class="vera-pill" id="btnHelp" type="button" aria-label="Hilfe">
+        <i class="fa-solid fa-circle-question"></i><span>Hilfe</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="vera-shell">
+    <aside class="vera-sidebar">
+      <div class="vera-panel">
+        <div class="vera-panel__head">
+          <div class="vera-panel__title"><i class="fa-solid fa-users" style="color:var(--page-accent)"></i>&nbsp;Kontext</div>
+          <span class="vera-chip">DO</span>
+        </div>
+        <div class="vera-panel__body">
+          <p style="margin:0;color:var(--vera-text-muted);line-height:1.7">
+            <strong style="color:rgba(15,23,42,0.82)">DemografieCheck</strong> · Bevölkerung & Alterung<br/>
+            Fokus: in Dortmund
+          </p>
+
+          <div class="vera-mini-note">
+            <strong>Hinweis:</strong> Diese Unterseite ist eine Vorlage im VeRA-Design.
+            Du kannst hier später echte KPIs, Diagramme (Plotly/Leaflet) und Tabellen einbauen.
+          </div>
+
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="vera-pill" type="button" id="btnFilter"><i class="fa-solid fa-filter"></i> Filter</button>
+            <button class="vera-pill" type="button" id="btnRegion"><i class="fa-solid fa-location-dot"></i> Region</button>
+            <button class="vera-pill" type="button" id="btnExport"><i class="fa-solid fa-download"></i> Export</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="vera-main">
+      <div class="content-grid">
+        <section class="vera-panel">
+          <div class="vera-panel__head">
+            <div class="vera-panel__title">Modulübersicht</div>
+            <span class="vera-chip"><span class="vera-dot"></span>&nbsp;Demo</span>
+          </div>
+          <div class="vera-panel__body">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:0.92rem;font-weight:900;color:var(--vera-slate-600);text-transform:uppercase;letter-spacing:0.12em">
+                Dortmund · Bevölkerung & Alterung
+              </div>
+              <h2 style="margin:0;font-weight:900;letter-spacing:-0.03em;font-size:2.1rem;line-height:1.1">DemografieCheck</h2>
+              <p style="margin:0;color:var(--vera-text-muted);line-height:1.75">
+                Diese Ansicht unterstützt Entscheidungen in Dortmund. Nutze Akzentfarbe nur als Highlight
+                (z. B. Status, aktive Auswahl, wichtige Kennzahl) – der Grundton bleibt Slate/Weißraum.
+              </p>
+
+              <div style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap">
+                <button class="vera-btn" type="button" id="btnRefresh"><i class="fa-solid fa-rotate"></i> Aktualisieren</button>
+                <button class="vera-btn vera-btn--secondary" type="button" id="btnDownload"><i class="fa-solid fa-file-arrow-down"></i> Report</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="vera-panel">
+          <div class="vera-panel__head">
+            <div class="vera-panel__title">KPIs</div>
+            <span class="vera-chip">Demo</span>
+          </div>
+          <div class="vera-panel__body">
+            <div style="display:grid;gap:12px">
+              <div class="vera-kpi">
+                <div class="vera-kpi__label"><span class="vera-dot"></span>Index</div>
+                <div class="vera-kpi__value">64</div>
+                <div class="vera-kpi__sub">Demo-Wert (0–100) · ersetzt später durch echte Berechnung</div>
+              </div>
+
+              <div class="vera-kpi">
+                <div class="vera-kpi__label"><span class="vera-dot"></span>Trend</div>
+                <div class="vera-kpi__value" style="font-size:1.6rem;color:var(--page-accent)"><i class="fa-solid fa-arrow-trend-up"></i>&nbsp;+7.2%</div>
+                <div class="vera-kpi__sub">gegen Vorperiode (Demo)</div>
+              </div>
+
+              <div class="vera-kpi">
+                <div class="vera-kpi__label"><span class="vera-dot"></span>Delta</div>
+                <div class="vera-kpi__value" style="font-size:1.6rem">+197</div>
+                <div class="vera-kpi__sub">z. B. Fälle, Plätze oder Kosten (Demo)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="vera-panel" style="margin-top:18px">
+        <div class="vera-panel__head">
+          <div class="vera-panel__title">Diagramm / Tabelle (Platzhalter)</div>
+          <span class="vera-chip"><i class="fa-solid fa-chart-simple"></i>&nbsp;Placeholder</span>
+        </div>
+        <div class="vera-panel__body">
+          <div class="vera-placeholder" aria-label="Placeholder für Chart oder Tabelle">
+            <div class="vera-placeholder__label">
+              <span class="vera-dot"></span>
+              <span>Hier kommt später dein Plotly/Leaflet/Tabellen-Block rein</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="vera-footer">
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;color:var(--vera-slate-500);font-weight:800;flex-wrap:wrap;">
+      <span>🍝</span>
+      <code style="background:rgba(15,23,42,0.06);padding:6px 14px;border-radius:10px;font-family:var(--vera-font-mono);font-size:0.92rem;color:var(--vera-brand-blue);border:1px solid rgba(148,163,184,0.3);">spaghetti.code()</code>
+      <span>·</span>
+      <span>DemografieCheck · Dortmund</span>
+    </div>
+  </footer>
+
+  <div class="vera-toast" id="veraToast" role="status" aria-live="polite">
+    <span id="veraToastText">OK</span>
+  </div>
+
+  <script type="module">
+    import { toast, $ } from "./assets/js/vera.js";
+
+    $("btnBack")?.addEventListener("click", () => {
+      window.location.href = "./index.htm";
+    });
+
+    $("btnHelp")?.addEventListener("click", () => {
+      toast("Vorlage: ersetze Demo-KPIs & Placeholder durch echte Inhalte.");
+    });
+
+    $("btnFilter")?.addEventListener("click", () => toast("Filter (Demo)"));
+    $("btnRegion")?.addEventListener("click", () => toast("Region: Dortmund"));
+    $("btnExport")?.addEventListener("click", () => toast("Export (Demo)"));
+
+    $("btnRefresh")?.addEventListener("click", () => toast("Aktualisiert (Demo)"));
+    $("btnDownload")?.addEventListener("click", () => toast("Report-Export (Demo)"));
+    $("btnDownload")?.addEventListener("dblclick", () => toast("Hier könntest du einen echten Download starten."));
+  </script>
+</body>
+</html>

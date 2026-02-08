@@ -1,0 +1,107 @@
+/* VeRA-BI Design Tokens (v1)
+   Source-derived from index.htm and normalized for reuse across subsites.
+*/
+:root{
+  /* Typography */
+  --vera-font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --vera-font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Brand */
+  --vera-brand-blue: #1E40AF;     /* primary */
+  --vera-brand-blue-2: #274BB8;   /* secondary */
+  --vera-brand-green: #00AA66;    /* accent */
+  --vera-gradient-brand: linear-gradient(135deg, var(--vera-brand-blue), var(--vera-brand-green));
+
+  /* Supporting accents (module colors) */
+  --vera-green: #10B981;
+  --vera-violet: #8B5CF6;
+  --vera-amber: #F59E0B;
+  --vera-cyan: #06B6D4;
+  --vera-red: #EF4444;
+  --vera-rose: #F472B6;
+
+  /* Neutrals (slate) */
+  --vera-slate-50:  #F8FAFC;
+  --vera-slate-100: #F1F5F9;
+  --vera-slate-200: #E2E8F0;
+  --vera-slate-300: #CBD5E1;
+  --vera-slate-400: #94A3B8;
+  --vera-slate-500: #64748B;
+  --vera-slate-600: #475569;
+  --vera-slate-700: #334155;
+  --vera-slate-800: #1E293B;
+  --vera-slate-900: #0F172A;
+
+  /* Semantic colors */
+  --vera-text: var(--vera-slate-900);
+  --vera-text-muted: var(--vera-slate-600);
+  --vera-border: rgba(148, 163, 184, 0.25);
+
+  --vera-bg: radial-gradient(ellipse at 38% 24%, #EEF2FF 0%, var(--vera-slate-50) 50%, var(--vera-slate-200) 100%);
+  --vera-surface: rgba(255,255,255,0.94);
+  --vera-surface-2: rgba(248,250,252,0.94);
+
+  /* Radius */
+  --vera-radius-xs: 10px;
+  --vera-radius-sm: 12px;
+  --vera-radius-md: 18px;
+  --vera-radius-lg: 26px;
+  --vera-radius-pill: 999px;
+
+  /* Shadows */
+  --vera-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --vera-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --vera-shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.10);
+
+  /* Blur */
+  --vera-blur-sm: 12px;
+  --vera-blur-md: 16px;
+  --vera-blur-lg: 18px;
+
+  /* Spacing (4px grid) */
+  --vera-space-1: 4px;
+  --vera-space-2: 8px;
+  --vera-space-3: 12px;
+  --vera-space-4: 16px;
+  --vera-space-5: 20px;
+  --vera-space-6: 24px;
+  --vera-space-7: 28px;
+  --vera-space-8: 32px;
+  --vera-space-9: 36px;
+  --vera-space-10: 40px;
+
+  /* Motion */
+  --vera-ease: 0.2s ease;
+  --vera-ease-slow: 0.25s ease;
+  --vera-bar-animation: 10s linear infinite;
+
+  /* Layout defaults */
+  --vera-base-font-size: 17px; /* original: optimized for large displays */
+  --vera-header-height: 82px;
+  --vera-footer-height: 64px;
+  --vera-shell-gap: 0px;
+
+  /* Compatibility aliases (so legacy classes can keep working) */
+  --font: var(--vera-font-sans);
+  --brand-blue: var(--vera-brand-blue);
+  --brand-blue-2: var(--vera-brand-blue-2);
+  --brand-green: var(--vera-brand-green);
+
+  --green: var(--vera-green);
+  --violet: var(--vera-violet);
+  --amber: var(--vera-amber);
+  --cyan: var(--vera-cyan);
+  --red: var(--vera-red);
+  --rose: var(--vera-rose);
+
+  --slate-50: var(--vera-slate-50);
+  --slate-100: var(--vera-slate-100);
+  --slate-200: var(--vera-slate-200);
+  --slate-300: var(--vera-slate-300);
+  --slate-400: var(--vera-slate-400);
+  --slate-500: var(--vera-slate-500);
+  --slate-600: var(--vera-slate-600);
+  --slate-700: var(--vera-slate-700);
+  --slate-800: var(--vera-slate-800);
+  --slate-900: var(--vera-slate-900);
+}
